@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "FMCSA Number Incrementer",
+  "version": "1.0",
+  "description": "Increments the number in the FMCSA input field",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://safer.fmcsa.dot.gov/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://safer.fmcsa.dot.gov/*"],
+      "js": ["content.js"]
+    }
+  ]
+} 
