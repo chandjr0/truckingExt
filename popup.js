@@ -13,6 +13,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 chrome.tabs.sendMessage(currentTab.id, {action: "incrementNumber"}, function(response) {
                     if (response && response.success) {
                         statusDiv.textContent = 'Number incremented successfully!';
+                        // Send another message to click the Search button
+                        chrome.tabs.sendMessage(currentTab.id, {action: "submitSearch"}, function(response) {
+                            if (response && response.success) {
+                                statusDiv.textContent = 'Form submitted successfully!';
+                            } else {
+                                statusDiv.textContent = 'Error: Could not submit form';
+                            }
+                        });
                     } else {
                         statusDiv.textContent = 'Error: Could not find input field';
                     }

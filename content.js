@@ -13,6 +13,14 @@ chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
         } else {
             sendResponse({success: false});
         }
+    } else if (request.action === "submitSearch") {
+        const searchButton = document.querySelector('input[type="SUBMIT"][value="Search"]');
+        if (searchButton) {
+            searchButton.click();
+            sendResponse({success: true});
+        } else {
+            sendResponse({success: false});
+        }
     }
     return true; // Keep the message channel open for async response
 }); 
