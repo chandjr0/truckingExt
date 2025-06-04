@@ -8,10 +8,14 @@
       padding: 10px;
       font-family: Arial, sans-serif;
     }
-    .next-button {
-      width: 100%;
+    .button-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .next-button, .back-button {
+      flex: 1;
       padding: 10px;
-      background-color: #4CAF50;
       color: white;
       border: none;
       border-radius: 4px;
@@ -19,11 +23,23 @@
       font-size: 16px;
       transition: background-color 0.3s ease;
     }
+    .next-button {
+      background-color: #4CAF50;
+    }
     .next-button:hover {
       background-color: #45a049;
     }
     .next-button:active {
       background-color: #3d8b40;
+    }
+    .back-button {
+      background-color: #2196F3;
+    }
+    .back-button:hover {
+      background-color: #1976D2;
+    }
+    .back-button:active {
+      background-color: #1565C0;
     }
     .status {
       margin-top: 10px;
@@ -34,7 +50,10 @@
   </style>
 </head>
 <body>
-  <button id="nextButton" class="next-button">Next</button>
+  <div class="button-container">
+    <button id="backButton" class="back-button">Back</button>
+    <button id="nextButton" class="next-button">Next</button>
+  </div>
   <div id="status" class="status"></div>
   <script src="popup.js"></script>
 </body>

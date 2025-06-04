@@ -1,6 +1,22 @@
 document.addEventListener('DOMContentLoaded', function() {
     const nextButton = document.getElementById('nextButton');
+    const backButton = document.getElementById('backButton');
     const statusDiv = document.getElementById('status');
+
+    backButton.addEventListener('click', function() {
+        // Get the active tab
+        chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+            const currentTab = tabs[0];
+            // Go back in history
+            chrome.tabs.goBack(currentTab.id, function() {
+                if (chrome.runtime.lastError) {
+                    statusDiv.textContent = 'No previous page to go back to';
+                } else {
+                    statusDiv.textContent = 'Navigated back';
+                }
+            });
+        });
+    });
 
     nextButton.addEventListener('click', function() {
         // Get the active tab
