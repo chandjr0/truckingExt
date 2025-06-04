@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const nextButton = document.getElementById('nextButton');
     const backButton = document.getElementById('backButton');
+    const lookupButton = document.getElementById('lookupButton');
     const statusDiv = document.getElementById('status');
 
     backButton.addEventListener('click', function() {
@@ -44,6 +45,21 @@ document.addEventListener('DOMContentLoaded', function() {
             } else {
                 statusDiv.textContent = 'Please navigate to FMCSA website';
             }
+        });
+    });
+
+    lookupButton.addEventListener('click', function() {
+        chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+            const currentTab = tabs[0];
+            // Ask content script for the MC number
+            chrome.tabs.sendMessage(currentTab.id, {action: "getMCNumber"}, function(response) {
+                if (response && response.mcNumber) {
+                    const url = `https://lookup.ecarriercheck.com/dir/carrier/${response.mcNumber}`;
+                    chrome.tabs.create({url: url});
+                } else {
+                    statusDiv.textContent = 'Could not get MC number from page.';
+                }
+            });
         });
     });
 }); 
