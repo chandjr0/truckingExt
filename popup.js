@@ -54,10 +54,28 @@ document.addEventListener('DOMContentLoaded', function() {
             // Ask content script for the MC number
             chrome.tabs.sendMessage(currentTab.id, {action: "getMCNumber"}, function(response) {
                 if (response && response.mcNumber) {
-                    const url = `https://lookup.ecarriercheck.com/dir/carrier/${response.mcNumber}`;
-                    chrome.tabs.create({url: url});
+                    const urlPattern = 'https://lookup.ecarriercheck.com/dir/carrier/';
+                    const newUrl = `${urlPattern}${response.mcNumber}`;
+                    // Find any tab with the exact same URL
+                    chrome.tabs.query({url: newUrl}, function(matchingTabs) {
+                        if (matchingTabs && matchingTabs.length > 0) {
+                            // Close all matching tabs with the exact same URL
+                            const tabIds = matchingTabs.map(tab => tab.id);
+                            chrome.tabs.remove(tabIds, function() {
+                                // After closing, open the new tab
+                                chrome.tabs.create({url: newUrl});
+                            });
+                        } else {
+                            // No matching tab, just open
+                            chrome.tabs.create({url: newUrl});
+                        }
+                    });
                 } else {
-                    statusDiv.textContent = 'Could not get MC number from page.';
+                    let errorMsg = 'Could not get MC number from page.';
+                    if (response && response.error) {
+                        errorMsg += ` Reason: ${response.error}`;
+                    }
+                    statusDiv.textContent = errorMsg;
                 }
             });
         });

@@ -4,10 +4,12 @@
   "version": "1.0",
   "description": "Increments the number in the FMCSA input field",
   "permissions": [
-    "activeTab"
+    "activeTab",
+    "tabs"
   ],
   "host_permissions": [
-    "https://safer.fmcsa.dot.gov/*"
+    "https://safer.fmcsa.dot.gov/*",
+    "https://lookup.ecarriercheck.com/*"
   ],
   "action": {
     "default_popup": "popup.html"

@@ -25,18 +25,25 @@ chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
         const inputElement = document.getElementById('4');
         if (inputElement) {
             let mcNumber = null;
-            const value = inputElement.value;
-            // Try to extract MC number from query string (e.g., 'mc=123456')
-            const match = value.match(/mc=(\d+)/i);
-            if (match) {
-                mcNumber = match[1];
-            } else if (/^\d+$/.test(value)) {
-                // If value is just a number, use it directly
-                mcNumber = value;
+            let error = null;
+            const value = (inputElement.value || '').trim();
+            if (!value) {
+                error = 'Input is empty.';
+            } else {
+                // Try to extract MC number from query string (e.g., 'mc=123456')
+                const match = value.match(/mc=(\d+)/i);
+                if (match) {
+                    mcNumber = match[1];
+                } else if (/^\d+$/.test(value)) {
+                    // If value is just a number, use it directly
+                    mcNumber = value;
+                } else {
+                    error = 'Input does not contain a valid MC number.';
+                }
             }
-            sendResponse({mcNumber: mcNumber});
+            sendResponse({mcNumber: mcNumber, error: error});
         } else {
-            sendResponse({mcNumber: null});
+            sendResponse({mcNumber: null, error: 'Input field not found.'});
         }
     }
     return true; // Keep the message channel open for async response
