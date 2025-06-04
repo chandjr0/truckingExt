@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "FMCSA Number Incrementer",
+  "name": "101 Solutions",
   "version": "1.0",
   "description": "Increments the number in the FMCSA input field",
   "permissions": [
